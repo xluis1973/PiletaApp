@@ -105,7 +105,8 @@ export class ImprimirPage implements OnInit {
 
   }
   async generarPDF(){
-   
+   const year = new Date().getFullYear();
+  const nextYear = year + 1;
 
     var tabla={
       content:[
@@ -123,7 +124,7 @@ export class ImprimirPage implements OnInit {
               ],
               [
                 
-                {text:'Villa Deportiva 26 de Septiembre 2023-2024', fontSize:10, alignment: 'center',bold : true, width:'*'},
+                {text:`Villa Deportiva 26 de Septiembre ${year}-${nextYear}`, fontSize:10, alignment: 'center',bold : true, width:'*'},
                 {},
                 {}
 
@@ -191,7 +192,8 @@ export class ImprimirPage implements OnInit {
   }
 
    generarPDFFamiliares(){
-
+ const year = new Date().getFullYear();
+  const nextYear = year + 1;
     var tablas:any[]=[];
     var can:number=0;
      this.familiares.forEach( familiar=>{
@@ -212,7 +214,7 @@ export class ImprimirPage implements OnInit {
             ],
             [
               
-              {text:'Villa Deportiva 26 de Septiembre 2023-2024', fontSize:10, alignment: 'center',bold : true, width:'*'},
+              {text:`Villa Deportiva 26 de Septiembre ${year}-${nextYear}`, fontSize:10, alignment: 'center',bold : true, width:'*'},
               {},
               {}
 

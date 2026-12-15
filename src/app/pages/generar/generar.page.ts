@@ -83,6 +83,7 @@ export class GenerarPage implements OnInit {
   empresaElegida(emp:Empresa){
     this.titular.empresa=emp;
     this.textoBuscar=emp.razonSocial;
+    console.log("Empresa elegida ",emp);
 
   }
   guardar(formulario:NgForm){
@@ -100,11 +101,12 @@ export class GenerarPage implements OnInit {
     this.familiar.telefono=this.titular.telefono;
     
     this.titular.estado=true;
-    this.titular.empresa=this.listaEmpresas.find(cod=>{
+    /*this.titular.empresa=this.listaEmpresas.find(cod=>{
       console.log("Buscando empresa ",this.titular.nroEmpresa);
       if(cod.nroEmpresa==this.titular.nroEmpresa){return cod;}else {return null;}
-    });
+    });*/
     console.log("Encontrado ",this.titular.empresa);
+    this.titular.nroEmpresa=this.titular.empresa.nroEmpresa;
     this.lista.push(this.titular);
     this.titularSrv.crearTitular(this.titular).subscribe(resp=>{
       if(resp){
