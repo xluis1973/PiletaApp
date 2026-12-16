@@ -6,11 +6,11 @@ import { Titular, Empresa, Familiar } from '../../interfaces/interfaces';
 import { FamiliarService } from '../../services/familiar.service';
 import { EmpresaService } from '../../services/empresa.service';
 import { NgForm } from '@angular/forms';
-import { environment } from '../../../environments/environment.prod';
+import { FotoService } from '../../services/foto.service';
 import { UIServiceService } from '../../services/uiservice.service';
 
 pdfMake.vfs = pdfFonts.pdfMake.vfs;
-const URL=environment.url;
+
 @Component({
   selector: 'app-imprimir',
   templateUrl: './imprimir.page.html',
@@ -27,7 +27,7 @@ export class ImprimirPage implements OnInit {
   contador=0;
   nroAfiliado:number=0;
   constructor(private titularSrv:TitularService,private familiarSrv:FamiliarService
-    ,private empresaSrv:EmpresaService, private uiS:UIServiceService) { }
+    ,private empresaSrv:EmpresaService, private uiS:UIServiceService, private fotoSrv:FotoService) { }
 
   ngOnInit() {
     this.empresaSrv.empresasAll().subscribe((resp:Empresa[])=>{
@@ -74,7 +74,7 @@ export class ImprimirPage implements OnInit {
         this.familiares=resp;
         
          this.familiares.forEach( (element:Familiar) => {
-           this.getBase64ImageFromURL(`${URL}`+element.foto).then(resp=>{
+           this.getBase64ImageFromURL(element.foto).then(resp=>{
 
             
 
@@ -133,7 +133,7 @@ export class ImprimirPage implements OnInit {
               [
                 {
                   // you can also fit the image inside a rectangle
-                  image: await this.getBase64ImageFromURL(`${URL}`+this.titular.foto),
+                  image: await this.getBase64ImageFromURL(this.titular.foto),
                   fit: [100, 100],
                   alignment: 'center'
                 },
@@ -305,7 +305,8 @@ export class ImprimirPage implements OnInit {
 
   }
 
-  getBase64ImageFromURL(url) {
+  async getBase64ImageFromURL(ruta: string) {
+    const url = await this.fotoSrv.cargar(ruta);
     return new Promise((resolve, reject) => {
       var img = new Image();
       img.setAttribute("crossOrigin", "anonymous");

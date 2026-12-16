@@ -1,5 +1,5 @@
 export const environment = {
   production: true,
- 
-  url:'https://piletasec.com:3000'
+  // La API y el frontend se publican en el mismo sitio de AlwaysData.
+  url: 'https://carnets.alwaysdata.net'
 };

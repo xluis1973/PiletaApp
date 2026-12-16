@@ -8,10 +8,10 @@ import { UIServiceService } from 'src/app/services/uiservice.service';
 import { Titular, Familiar, Empresa } from '../../interfaces/interfaces';
 import { EmpresaService } from '../../services/empresa.service';
 import { FamiliarService } from '../../services/familiar.service';
-import { environment } from '../../../environments/environment.prod';
+import { FotoService } from '../../services/foto.service';
 
 
-const URL=environment.url;
+
 @Component({
   selector: 'app-generar',
   templateUrl: './generar.page.html',
@@ -54,7 +54,7 @@ export class GenerarPage implements OnInit {
   textoBuscar='*';
 
   constructor(private titularSrv:TitularService,private uiSrv:UIServiceService, 
-    private EmpresaSrv:EmpresaService, private familiarSrv:FamiliarService) { }
+    private EmpresaSrv:EmpresaService, private familiarSrv:FamiliarService, private fotoSrv:FotoService) { }
 
   listaEmpresas:Empresa[]=[];
  
@@ -72,7 +72,7 @@ export class GenerarPage implements OnInit {
    this.trigger.next();
   }
   handleImage(webcamImage: WebcamImage): void {
-   console.info('Saved webcam image', webcamImage);
+
    this.webcamImage = webcamImage;
   }
    
@@ -273,7 +273,7 @@ buscarAfiliado(){
 
 
     console.log("Por nro",resp);
-    resp.fotoMostrar=`${URL}/`+resp.foto;
+    this.fotoSrv.cargar(resp.foto).then(foto => resp.fotoMostrar = foto).catch(() => resp.fotoMostrar = '');
     resp.empresa=this.listaEmpresas.find(cod=>{
       if(cod.nroEmpresa==resp.nroEmpresa){return cod;}else {return null;}
     });
@@ -291,7 +291,7 @@ buscarAfiliado(){
 
     resp.forEach(familia=>{
 
-      familia.fotoMostrar=`${URL}/`+familia.foto;
+      this.fotoSrv.cargar(familia.foto).then(foto => familia.fotoMostrar = foto).catch(() => familia.fotoMostrar = '');
       this.listaFamiliares.push(familia);
     });
 

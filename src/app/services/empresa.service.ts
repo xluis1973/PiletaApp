@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Empresa } from '../interfaces/interfaces';
 import { UsuarioService } from './usuario.service';
-import { environment } from '../../environments/environment.prod';
+import { environment } from '../../environments/environment';
 const URL=environment.url;
 @Injectable({
   providedIn: 'root'
@@ -15,9 +15,6 @@ export class EmpresaService {
    empresasAll(){
      this.usuarioSrv.cargarToken();
 
-   
-
-    console.log("token para empresas ",this.usuarioSrv.token);
       const headers=new HttpHeaders({
 
         'x-token':this.usuarioSrv.token
@@ -33,9 +30,6 @@ export class EmpresaService {
 
       this.usuarioSrv.cargarToken();
 
-  
-
-      console.log("token para empresas ",this.usuarioSrv.token);
         const headers=new HttpHeaders({
    
           'x-token':this.usuarioSrv.token

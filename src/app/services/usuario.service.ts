@@ -3,7 +3,7 @@ import {Storage} from '@ionic/storage-angular';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Usuario } from '../interfaces/interfaces';
 import { NavController } from '@ionic/angular';
-import { environment } from '../../environments/environment.prod';
+import { environment } from '../../environments/environment';
 import { UIServiceService } from './uiservice.service';
 
 const URL:string=environment.url;
@@ -47,11 +47,11 @@ export class UsuarioService {
    this.http.post(`${URL}/api/usuarios/login`,body,{'responseType':'json'})
  
     .subscribe( 
-     resp=>{
+     async resp=>{
       if(resp['ok']){
 
-        this.guardarToken(resp['token']);
-        console.log("resupuesta ",resp)
+        await this.guardarToken(resp['token']);
+
         resolve(true);
       }else {
        
@@ -88,7 +88,7 @@ this.navCtrl.navigateRoot('/login',{animated:true});
 async guardarToken(token:string){
 
   this.token=token;
-console.log("token guardado",this.token);
+
 await this._storage?.set('token', token);
 }
 
@@ -110,16 +110,15 @@ return new Promise(resolve=>{
     'x-token':this.token
   });
 
-console.log("token recuperado ",this.token);
-console.log('token header ',headers.get('x-token'));
+
 
 this.http.get(`${URL}/api/usuarios/find`,{headers})
 .subscribe(resp=>{
 
    resolve(true);
    this.usuario=resp;
-   console.log(resp);
-   console.log(this.usuario.id);
+
+
 
 },
 
@@ -159,15 +158,14 @@ const headers=new HttpHeaders({
 'x-token':this.token
 });
 
-console.log(headers.get('x-token'));
 
-this.http.post(`${URL}api/usuarios`,usuario,{headers})
+this.http.put(`${URL}/api/usuarios/update`,usuario,{headers})
 .subscribe(resp=>{
 
    resolve(true);
    this.usuario=resp;
-   console.log(resp);
-   console.log(this.usuario.id);
+
+
 
 },
 

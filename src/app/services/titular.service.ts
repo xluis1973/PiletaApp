@@ -2,7 +2,7 @@ import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { UsuarioService } from './usuario.service';
 import { Titular } from '../interfaces/interfaces';
-import { environment } from '../../environments/environment.prod';
+import { environment } from '../../environments/environment';
 const URL=environment.url;
 @Injectable({
   providedIn: 'root'
